@@ -1,0 +1,212 @@
+:root {
+  --color-bg: #fdfbf7; /* Creamy white */
+  --color-text: #2c2c2c;
+  --color-primary: #722f37; /* Merlot Red */
+  --color-secondary: #c5a059; /* Gold */
+  --color-accent: #556b2f; /* Olive Green */
+  --color-card-bg: rgba(255, 255, 255, 0.8);
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: #eee;
+  border-radius: 30px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 2px 10px rgba(114, 47, 55, 0.3);
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Wizard Styles */
+.wizard-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.wizard-card {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.wizard-card:hover {
+  transform: translateY(-5px);
+}
+
+.wizard-title {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.wizard-text {
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.wizard-description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+.wizard-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-option {
+  background: white;
+  border: 2px solid #eee;
+  color: var(--color-text);
+}
+
+.btn-option:hover {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  background: #fffdf5;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  margin-top: 20px;
+}
+
+.btn-primary:hover {
+  background: #5a242b;
+  transform: scale(1.02);
+}
+
+.result-card {
+  border-top: 5px solid var(--color-secondary);
+}
+
+/* Visual Path Styles */
+.visual-container {
+  width: 100%;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.path-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.path-item {
+  padding: 15px 25px;
+  border-radius: 10px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  min-width: 200px;
+  text-align: center;
+}
+
+.path-item.completed {
+  background: #e8f5e9;
+  border-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.path-item.current {
+  background: #fff3e0;
+  border-color: #ffe0b2;
+  color: #ef6c00;
+  font-weight: bold;
+  border: 2px solid var(--color-secondary);
+}
+
+.path-arrow {
+  font-size: 24px;
+  color: #ccc;
+  margin: 10px 0;
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #999;
+  font-size: 0.9rem;
+}
